@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-type" content="text/html; charset=UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JKCG Web-to-Case Form</title>
+  <style>
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: url('https://www.byd.com/content/dam/byd-site/overseas/passenger-vehicles/shark/pc/banner/02.jpg') no-repeat center center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .form-container {
+      background: rgba(255, 255, 255, 0.25); /* Transparent white */
+      backdrop-filter: blur(12px); /* Frosted glass effect */
+      -webkit-backdrop-filter: blur(12px);
+      padding: 30px 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+      width: 420px;
+      animation: fadeIn 0.8s ease-in-out;
+      text-align: center;
+    }
+    .form-container img.logo {
+      max-width: 130px;
+      margin-bottom: 15px;
+    }
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #fff;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+    }
+    label {
+      display: block;
+      margin: 12px 0 5px;
+      font-weight: 600;
+      color: #fff;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.4);
+      text-align: left;
+    }
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    input::placeholder, textarea::placeholder {
+      color: rgba(255,255,255,0.7);
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #007BFF;
+      box-shadow: 0 0 8px rgba(0,123,255,0.6);
+      outline: none;
+      background: rgba(255,255,255,0.3);
+    }
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #007BFF, #0056b3); /* Blue gradient */
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+    .submit-btn:hover {
+      transform: scale(1.03);
+      background: linear-gradient(90deg, #0069d9, #004494); /* Darker blue */
+    }
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+ 
+  <div class="form-container">
+    <!-- BYD Logo -->
+    <img src="https://seeklogo.com/images/B/byd-auto-logo-DA7E620F52-seeklogo.com.png"
+         alt="BYD Logo" class="logo">
+ 
+    <h2>JKCG Case Submission</h2>
+ 
+    <form action="https://johnkeellscg--developer1.sandbox.my.salesforce.com/servlet/servlet.WebToCase?encoding=UTF-8" method="POST">
+ 
+      <input type="hidden" name="orgid" value="00D72000003ojLB">
+      <input type="hidden" name="retURL" value="https://archana0674.github.io/JKCG-Thank-you-Page-3/">
+ 
+      <!-- Contact Name -->
+      <label for="name">Contact Name</label>
+      <input id="name" maxlength="80" name="name" type="text" placeholder="Enter your full name" required>
+ 
+      <!-- Email -->
+      <label for="email">Email</label>
+      <input id="email" maxlength="80" name="email" type="email" placeholder="Enter your email" required>
+ 
+      <!-- Phone -->
+      <label for="phone">Phone</label>
+      <input id="phone" maxlength="40" name="phone" type="text" placeholder="Enter phone number">
+ 
+      <!-- Type -->
+      <label for="type">Type</label>
+      <select id="type" name="type" required>
+        <option value="">--Select--</option>
+        <option value="Warranty">Warranty</option>
+        <option value="Recall">Recall</option>
+        <option value="Roadside Assistance">Roadside Assistance</option>
+        <option value="Service Request">Service Request</option>
+        <option value="Complaint">Complaint</option>
+        <option value="Parts / Accessories Issue">Parts / Accessories Issue</option>
+        <option value="Insurance Claim">Insurance Claim</option>
+        <option value="Finance / Loan Support">Finance / Loan Support</option>
+        <option value="General Enquiry">General Enquiry</option>
+      </select>
+ 
+      <!-- Sub Type -->
+      <label for="00N72000002v69B">Sub Type</label>
+      <select id="00N72000002v69B" name="00N72000002v69B" title="Sub Type">
+        <option value="">--Select--</option>
+        <option value="Pricing">Pricing</option>
+      </select>
+ 
+       <!-- Case Reason -->
+      <label for="reason">Case Reason</label>
+      <select id="reason" name="reason">
+        <option value="">--Select--</option>
+        <option value="User didn&#39;t attend training">User didn’t attend training</option>
+        <option value="Complex functionality">Complex functionality</option>
+        <option value="Existing problem">Existing problem</option>
+        <option value="Instructions not clear">Instructions not clear</option>
+        <option value="New problem">New problem</option>
+      </select>
+ 
+      <!-- Subject -->
+      <label for="subject">Subject</label>
+      <input id="subject" maxlength="80" name="subject" type="text" placeholder="Case subject">
+ 
+      <!-- Description -->
+      <label for="description">Description</label>
+      <textarea name="description" id="description" placeholder="Describe your issue..."></textarea>
+ 
+      <!-- Submit Button -->
+      <button type="submit" class="submit-btn">Submit Case</button>
+    </form>
+  </div>
+ 
+</body>
+</html>
